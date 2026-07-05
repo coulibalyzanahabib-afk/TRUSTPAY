@@ -1,0 +1,6 @@
+{
+  "name": "TrustPay",
+  "description": "Plateforme d'escrow et de séquestre 100% Ivoirienne pour sécuriser vos transactions (Wave, Orange, MTN, Moov) à Abidjan et partout en Côte d'Ivoire.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

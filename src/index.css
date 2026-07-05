@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-primary: #f59e0b; /* Amber-500 */
+  --color-primary-dark: #d97706; /* Amber-600 */
+  --color-brand: #010101; /* Black / Dark */
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #09090b; /* zinc-950 */
+  color: #f4f4f5; /* zinc-100 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom modern scrollbar for dark mode */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Beautiful micro-shimmer effect for premium card widgets in dark mode */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-shimmer {
+  background: linear-gradient(90deg, #18181b 25%, #27272a 50%, #18181b 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ==========================================
+   LIGHT MODE STYLING OVERRIDES (SYSTEM CONTROLS)
+   ========================================== */
+
+.light {
+  background-color: #f4f4f5 !important;
+  color: #18181b !important;
+}
+
+/* Base Body light overrides */
+.light body {
+  background-color: #f4f4f5 !important;
+  color: #18181b !important;
+}
+
+/* Layout containers and general frames */
+.light .min-h-screen,
+.light .bg-\[\#09090b\],
+.light .bg-zinc-950 {
+  background-color: #f4f4f5 !important;
+  color: #18181b !important;
+}
+
+/* Navigation items, headers and banners */
+.light header {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-bottom-color: #e4e4e7 !important;
+}
+
+.light .bg-[#010101],
+.light .bg-black,
+.light .bg-black\/30,
+.light .bg-black\/40 {
+  background-color: #e4e4e7/30 !important;
+  background: #f4f4f5 !important;
+}
+
+/* Logo specific adjustments */
+.light #nav-logo span.text-white {
+  color: #09090b !important;
+}
+
+.light #nav-logo span[style] {
+  background-color: #ffffff !important;
+  color: #d97706 !important;
+  border-color: rgba(217, 119, 6, 0.25) !important;
+}
+
+/* Cards & dashboards panels */
+.light .bg-\[\#161618\],
+.light .bg-zinc-900,
+.light .bg-slate-900,
+.light .bg-\[\#111113\] {
+  background-color: #ffffff !important;
+}
+
+.light .bg-\[\#0f0f11\],
+.light .bg-\[\#0d0d0f\],
+.light .bg-\[\#0f0f11\]\/40 {
+  background-color: #fafafa !important;
+}
+
+/* Forms, buttons and dropdown controls */
+.light input,
+.light textarea,
+.light select,
+.light .bg-[#161618] input,
+.light .bg-[#161618] textarea,
+.light .bg-[#161618] select {
+  background-color: #ffffff !important;
+  border-color: #d4d4d8 !important;
+  color: #18181b !important;
+}
+
+.light input::placeholder,
+.light textarea::placeholder {
+  color: #a1a1aa !important;
+}
+
+/* Hover events */
+.light .hover\:bg-zinc-800:hover,
+.light .hover\:bg-zinc-800\/80:hover {
+  background-color: #f4f4f5 !important;
+  color: #09090b !important;
+}
+
+/* Universal borders */
+.light .border-zinc-800,
+.light .border-zinc-850,
+.light .border-zinc-900,
+.light .border-slate-800 {
+  border-color: #e4e4e7 !important;
+}
+
+/* Text primary definitions */
+.light .text-zinc-100,
+.light .text-slate-200,
+.light .text-white {
+  color: #18181b !important;
+}
+
+/* Text secondary definitions */
+.light .text-zinc-400,
+.light .text-slate-400,
+.light .text-zinc-500,
+.light .text-slate-500 {
+  color: #71717a !important;
+}
+
+/* Timeline components adjustments */
+.light .border-l-2.border-zinc-800 {
+  border-color: #e4e4e7 !important;
+}
+
+/* Navigation tabs in Light mode */
+.light nav button {
+  color: #71717a !important;
+}
+.light nav button:hover {
+  color: #09090b !important;
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+.light nav button.text-amber-500 {
+  color: #d97706 !important;
+  background-color: rgba(245, 158, 11, 0.08) !important;
+}
+
+/* Scrollbars for Light mode */
+.light ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.02);
+}
+.light ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+}
+.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Elegant shadow upgrades for white canvas styling */
+.light .shadow-xl {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.04) !important;
+}
+.light .shadow-2xl {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Footer light theme styles */
+.light footer {
+  background-color: #fafafa !important;
+  border-top-color: #e4e4e7 !important;
+}
+.light footer .text-slate-200,
+.light footer .font-bold {
+  color: #09090b !important;
+}
+.light footer .text-slate-400,
+.light footer .text-slate-500 {
+  color: #71717a !important;
+}
+
+/* Table light mode styles */
+.light thead.bg-\[\#0f0f11\] {
+  background-color: #f4f4f5 !important;
+}
+.light th {
+  color: #71717a !important;
+}
+.light td {
+  border-bottom-color: #f4f4f5 !important;
+}
+
+/* Recharts grid lines and labels override in light mode */
+.light .recharts-cartesian-grid-horizontal line {
+  stroke: #e4e4e7 !important;
+}
+.light .recharts-text {
+  fill: #71717a !important;
+}
+
+/* Modals overlays */
+.light .bg-black\/80 {
+  background-color: rgba(9, 9, 11, 0.4) !important;
+  backdrop-filter: blur(8px);
+}
